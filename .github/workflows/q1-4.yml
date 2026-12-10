@@ -1,0 +1,29 @@
+name: Draft PRs
+on:
+# 2. Run the unit tests when the pull request is marked "Ready for review", without a new push.
+    pull_request:    
+        types:
+            - ready_for_review
+            - opened
+            - synchronize
+            - reopened 
+
+jobs:
+  test:
+    # 1. Run the unit tests on pull requests (install requirements-dev.txt, then pytest -q), but not while the pull request is a draft: then the job shows as skipped.
+    if: ${{ !github.event.pull_request.draft }}
+    name: Unit tests
+    runs-on: ubuntu-latest
+    env:
+        PR_NUMBER: ${{ github.event.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+      # 3. Write to the job summary: Unit tests ran for pull request #<number>
+      - name: Summarize Test Results
+        run: printf "Unit tests ran for pull request \# %s\n" "$PR_NUMBER"
