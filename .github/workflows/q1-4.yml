@@ -26,4 +26,4 @@ jobs:
 
       # 3. Write to the job summary: Unit tests ran for pull request #<number>
       - name: Summarize Test Results
-        run: printf "Unit tests ran for pull request \# %s\n" "$PR_NUMBER"
+        run: printf "Unit tests ran for pull request \# %s\n" "$PR_NUMBER" >> $GITHUB_STEP_SUMMARY
