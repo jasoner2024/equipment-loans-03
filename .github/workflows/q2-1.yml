@@ -28,7 +28,7 @@ jobs:
             GH_TOKEN: ${{ github.token }}
             SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-            read STATE WHOLE < <(python - <<'EOF'
+            read STATE WHOLE < <(python - <<EOF
                 import json, math, os
                 try:
                     percentage = json.load(open("coverage.json"))["totals"]["percent_covered"]
