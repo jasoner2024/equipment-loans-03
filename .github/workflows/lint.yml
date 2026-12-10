@@ -1,17 +1,20 @@
 name: Lint
-
+permissions:
+  contents: read
 on: pull_request
 
 jobs:
   lint:
     name: Python linter
     runs-on: ubuntu-latest
+    env:
+      BRANCH_NAME: ${{ github.head_ref }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+      - uses: actions/setup-python@f1c4aa2288333150c2c10b29a2096777ced30699 # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install ruff==0.17.6
       - run: ruff check .
       - name: Show the branch
-        run: echo "Linted the branch ${{ github.head_ref }}"
+        run: printf "Linted the branch %s\n" "$BRANCH_NAME"
