@@ -2,6 +2,7 @@ from datetime import datetime
 
 from loanbook.loans import late_fee
 
+
 # returned on time;
 def test_returned_on_time():
     assert late_fee(datetime(2026, 12, 10), datetime(2026, 10, 11)) == 0, "Should be 0"
