@@ -1,0 +1,2 @@
+# Keep Unix line endings on every system, so dev.sh also runs on Windows.
+* text=auto eol=lf

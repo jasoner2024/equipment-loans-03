@@ -1,0 +1,19 @@
+# Development image: Python, Terraform, the dependencies and a copy of the code.
+# Used by dev.sh, so you need neither Python nor Terraform on your laptop.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TF_IN_AUTOMATION=1 \
+    TF_PLUGIN_CACHE_DIR=/opt/terraform-cache
+
+ARG TERRAFORM_VERSION=1.17.2
+COPY dev/install_terraform.py /tmp/install_terraform.py
+RUN python /tmp/install_terraform.py "${TERRAFORM_VERSION}" && mkdir -p /opt/terraform-cache
+
+WORKDIR /app
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install --no-cache-dir -r requirements-dev.txt
+
+COPY . .
+CMD ["pytest", "-q"]

@@ -1,0 +1,19 @@
+# Equipment by lab, for infrastructure tools. Kept in step with src/loanbook/items.py.
+labs:
+  COM1:
+    - id: CAM-01
+      name: Mirrorless camera
+    - id: CAM-02
+      name: Compact video camera
+    - id: TRI-01
+      name: Tripod
+  COM3:
+    - id: LAP-02
+      name: 14-inch laptop
+    - id: LAP-01
+      name: 13-inch laptop
+  UTWN:
+    - id: VR-01
+      name: VR headset
+    - id: MIC-01
+      name: USB microphone
