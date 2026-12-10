@@ -46,5 +46,5 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2026-03-10" \
             /repos/$GITHUB_REPOSITORY/statuses/$SHA \
-            -f 'state=$STATE' -f 'context="coverage"' -f 'description=Coverage: ${WHOLE}%'
+            -f state="$STATE" -f context="coverage" -f description="Coverage: ${WHOLE}%"
 
