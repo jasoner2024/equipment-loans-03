@@ -1,6 +1,6 @@
-from loanbook.loans import late_fee
-
 from datetime import datetime
+
+from loanbook.loans import late_fee
 
 # returned on time;
 def test_returned_on_time():
