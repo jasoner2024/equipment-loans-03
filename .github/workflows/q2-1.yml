@@ -6,6 +6,8 @@ on:
 permissions:
     contents: read
     statuses: write
+env:
+    MIN_COVERAGE: 80
 
 jobs:
   test:
