@@ -3,7 +3,7 @@
 import itertools
 import threading
 from dataclasses import dataclass
-from datetime import date, timedelta, datetime
+from datetime import date, timedelta
 
 MAX_DAYS = 14
 
