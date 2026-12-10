@@ -36,8 +36,8 @@ jobs:
                 percentage = json.load(open("coverage.json"))["totals"]["percent_covered"]
             except Exception:
                 percentage = 0.0
-            state = "success" if percentage >= float(os.environ["MIN_COVERAGE"]) else "failure"
-            print(state, math.floor(percentage))
+            STATE = "success" if percentage >= float(os.environ["MIN_COVERAGE"]) else "failure"
+            print(STATE, math.floor(percentage))
             EOF
             )
 
