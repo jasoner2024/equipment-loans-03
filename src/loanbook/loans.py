@@ -51,7 +51,22 @@ def parse_date(value, field):
 def late_fee(due, returned):
     """The late fee in cents for an item due on `due` and returned on `returned`."""
     # TODO (question 1.2): work out the late fee. Today nobody pays.
-    return 0
+    # Calculate penalty by multiplying weekdays after due date to 50 cents; Stop at 1000 cents
+
+    if returned <= due:
+        return 0
+    
+    dates = (due + timedelta(index + 1)
+             for index in range((returned - due).days))
+    
+    weekdays_overdue = sum(1 for day in dates if day.weekday() < 5)
+
+    penalty = 50 * weekdays_overdue
+
+    if penalty > 1000:
+        return 1000
+
+    return penalty
 
 
 class LoanStore:
