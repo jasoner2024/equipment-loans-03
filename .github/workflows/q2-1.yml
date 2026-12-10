@@ -1,0 +1,50 @@
+name: Q2-1
+on:
+# 1. Run on pull requests.
+    pull_request:
+# 4. Give the workflow token only the permissions it needs.
+permissions:
+    contents: read
+    statuses: write
+env:
+    MIN_COVERAGE: 80
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      # 2. Run the unit tests with coverage:  pytest -q --cov=loanbook --cov-report=json
+      #    This writes coverage.json. The total is in totals.percent_covered (for example 91.6).
+      - run: pytest -q --cov=loanbook --cov-report=json
+# 3. Use the GitHub API (for example with gh api) to set a commit status named (context) "coverage" on the latest commit of the pull request:
+#    - description: Coverage: <whole number>%   (for example: Coverage: 91%)
+#    - state: success when the coverage is at least MIN_COVERAGE, otherwise failure. Set MIN_COVERAGE: 80 in the workflow's env.
+      - name: Set Commit Status
+        env:
+            GH_TOKEN: ${{ github.token }}
+            SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+            read STATE WHOLE < <(python - <<EOF
+            import json, math, os
+            try:
+                percentage = json.load(open("coverage.json"))["totals"]["percent_covered"]
+            except Exception:
+                percentage = 0.0
+            STATE = "success" if percentage >= float(os.environ["MIN_COVERAGE"]) else "failure"
+            print(STATE, math.floor(percentage))
+            EOF
+            )
+
+            gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            /repos/$GITHUB_REPOSITORY/statuses/$SHA \
+            -f state="$STATE" -f context="coverage" -f description="Coverage: ${WHOLE}%"
+
